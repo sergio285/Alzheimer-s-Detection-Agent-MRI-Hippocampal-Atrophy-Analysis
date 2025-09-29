@@ -1,0 +1,189 @@
+/* Paleta de colores "Médica Oscura" */
+:root {
+    --bg-dark: #1a202c; /* Fondo muy oscuro */
+    --card-dark: #2d3748; /* Fondo de tarjetas ligeramente más claro */
+    --text-light: #edf2f7; /* Texto principal claro */
+    --text-muted: #a0aec0; /* Texto secundario o descriptivo */
+    --primary-blue: #4299e1; /* Azul vibrante para botones y acentos */
+    --primary-blue-hover: #3182ce;
+    --success-green: #48bb78; /* Verde para éxito */
+    --warning-red: #f56565; /* Rojo para advertencia/riesgo */
+    --border-color-dark: #4a5568; /* Bordes sutiles */
+    --shadow-color: rgba(0, 0, 0, 0.4); /* Sombra más pronunciada */
+    
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Permite scroll */
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: var(--card-dark);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    padding: 45px;
+    max-width: 800px; /* Un poco más ancho para la galería */
+    width: 100%;
+    text-align: center;
+    transition: all 0.5s ease;
+    border: 1px solid var(--border-color-dark);
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+header h1 .fas { font-size: 2.8rem; color: var(--text-light); }
+header p { color: var(--text-muted); margin-bottom: 40px; }
+
+/* Input de Archivo */
+.file-input-wrapper { margin-bottom: 30px; }
+.file-input { display: none; }
+.file-label {
+    background-color: #242b38;
+    border: 2px dashed var(--border-color-dark);
+    border-radius: 12px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+.file-label:hover { border-color: var(--primary-blue); background-color: #2b3547; }
+.file-icon { font-size: 3.5rem; margin-bottom: 20px; color: var(--primary-blue); }
+#file-name { font-weight: 500; color: var(--text-light); }
+
+/* Botón */
+#submit-button {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 18px 35px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+#submit-button:hover { background-color: var(--primary-blue-hover); transform: translateY(-3px); }
+#submit-button:disabled { background-color: #6a768d; cursor: not-allowed; transform: none; }
+
+/* Loader */
+.loader-wrapper { margin-top: 40px; }
+.loader {
+    border: 8px solid var(--border-color-dark);
+    border-top: 8px solid var(--primary-blue);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Resultados */
+.results-wrapper {
+    margin-top: 50px;
+    padding: 35px;
+    border-radius: 16px;
+    text-align: left;
+    background-color: #242b38;
+}
+.results-wrapper h2 {
+    font-family: var(--font-heading);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: var(--primary-blue);
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #3d4a5c;
+}
+.result-item:last-of-type { border-bottom: none; }
+.result-item strong { color: var(--text-light); }
+.diagnosis-normal { color: var(--success-green); font-weight: 600; }
+.diagnosis-warning { color: var(--warning-red); font-weight: 600; }
+.diagnosis-text {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    line-height: 1.7;
+    text-align: justify;
+}
+.diagnosis-text.warning { border-left: 6px solid var(--warning-red); background-color: rgba(245, 101, 101, 0.1); }
+.diagnosis-text.normal { border-left: 6px solid var(--success-green); background-color: rgba(72, 187, 120, 0.1); }
+
+/* Imagen Final */
+.image-preview-wrapper {
+    text-align: center;
+    margin-top: 40px;
+}
+#hippocampus-image-display {
+    max-width: 50%;
+    height: auto;
+    border-radius: 10px;
+    border: 3px solid var(--primary-blue);
+    box-shadow: 0 0 20px rgba(66, 153, 225, 0.5);
+}
+
+/* Galería de Pasos */
+.steps-gallery-wrapper {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px solid var(--border-color-dark);
+}
+.steps-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+.step-card {
+    background-color: #1f2a37;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #3d4a5c;
+    transition: transform 0.3s;
+}
+.step-card:hover { transform: translateY(-5px); }
+.step-card img { width: 100%; display: block; }
+.step-title {
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-muted);
+}
+.hidden { display: none; }

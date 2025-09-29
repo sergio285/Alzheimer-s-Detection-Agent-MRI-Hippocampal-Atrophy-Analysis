@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agente de Detección de Alzheimer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> Análisis de Hipocampo</h1>
+            <p>Sube un archivo .zip que contenga la resonancia magnética (.hdr/.img) para obtener un análisis detallado.</p>
+        </header>
+
+        <form id="upload-form">
+            <div class="file-input-wrapper">
+                <input type="file" id="mri-file" name="mri-file" class="file-input" accept=".zip" required>
+                <label for="mri-file" class="file-label">
+                    <span class="file-icon"><i class="fas fa-file-upload"></i></span>
+                    <span id="file-name">Arrastra o haz clic para subir tu .zip</span>
+                </label>
+            </div>
+            <button type="submit" id="submit-button"><i class="fas fa-dna"></i> Iniciar Análisis</button>
+        </form>
+
+        <div id="loader" class="loader-wrapper hidden">
+            <div class="loader"></div>
+            <p>Procesando la imagen de RM, por favor espera un momento...</p>
+        </div>
+
+        <section id="results-container" class="results-wrapper hidden">
+            </section>
+
+    </main>
+    <script src="/static/script.js"></script>
+</body>
+</html>

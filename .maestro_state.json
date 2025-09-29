@@ -1,0 +1,10 @@
+{
+    "agent_name": "hackaton",
+    "agent_definition_id": "682eeab5-c2c5-47f9-b9bd-07648aa14128",
+    "agent_id": "ecd5115c-8c22-42aa-99ef-26d2f32a9e7c",
+    "docker_image_url": "us-central1-docker.pkg.dev/danta-hackathon/maestro-local/agent-288a6217-5d8e-46e5-9a26-6366cbcff698-682eeab5-c2c5-47f9-b9bd-07648aa14128:41da57de-1759093999",
+    "service_url": "https://maestro-ecd5115c-8c22-42aa-99ef-26d2f32a9e7c-zcaxlbuauq-uc.a.run.app",
+    "last_deploy_mode": "unified",
+    "last_deployed_at": "2025-09-28T16:11:52.640446",
+    "deployment_status": "success"
+}

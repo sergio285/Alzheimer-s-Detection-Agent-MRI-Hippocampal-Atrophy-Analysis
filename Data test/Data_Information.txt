@@ -1,0 +1,12 @@
+About the Data
+
+The image dataset used in this project consists of brain MRI scans from multiple subjects. The original Siemens IMA proprietary files were converted to NIfTI1 16-bit format using a custom conversion program. During conversion, all direct identifiers such as subject IDs and scan dates were removed to protect participant privacy.
+
+All scans underwent inter-scan head motion correction and were spatially transformed into the Talairach and Tournoux (1988) atlas space using a rigid-body transformation. A combined atlas, generated from a representative sample of young and older adults, was used to reduce bias when normalizing brains with varying degrees of atrophy. To optimize image quality, a 12-parameter affine transformation was applied and images were registered and resampled to an isotropic 1 mm resolution within the atlas space. Subsequent preprocessing steps included skull stripping with an adjusted mask and correction for intensity non-uniformity using a quadratic bias field model derived from phantom data.
+
+Subjects were selected based on their Clinical Dementia Rating (CDR) to ensure the cohort included appropriate clinical groups for analysis. At the time this project began in 2024, the dataset was publicly available and accessible for research use. However, the dataset is not publicly available at present and access is currently restricted.
+
+Enfermedad de Alzheimer - Síntomas y causas - Mayo Clinic. (2024, 10 de julio).
+Top-ranked Hospital in the Nation - Mayo Clinic.
+https://www.mayoclinic.org/es/diseases-conditions/alzheimers-disease/symptoms-causes/
+syc-20350447
